@@ -1,4 +1,12 @@
-# PartePro
+<h1 align="center">PartePro</h1>
+<p align="center"><strong>Gestión de avisos e intervenciones para técnicos a domicilio</strong></p>
+
+![CI Pendiente](https://img.shields.io/badge/CI-Pendiente-666666?style=flat-square)
+![Licencia Sin especificar](https://img.shields.io/badge/Licencia-Sin%20especificar-666666?style=flat-square)
+![Vue 3.5](https://img.shields.io/badge/Vue-3.5-42B883?style=flat-square&logo=vuedotjs)
+![TypeScript 6.0](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript)
+![Vite 8.2](https://img.shields.io/badge/Vite-8.2-646CFF?style=flat-square&logo=vite)
+![Docker Previsto](https://img.shields.io/badge/Docker-Previsto-666666?style=flat-square&logo=docker)
 
 Gestión de avisos e intervenciones para técnicos a domicilio.
 
