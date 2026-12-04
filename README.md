@@ -8,60 +8,31 @@
 ![Vite 8.2](https://img.shields.io/badge/Vite-8.2-646CFF?style=flat-square&logo=vite)
 ![Docker Previsto](https://img.shields.io/badge/Docker-Previsto-666666?style=flat-square&logo=docker)
 
-Gestión de avisos e intervenciones para técnicos a domicilio.
+## El producto
 
-PartePro permitirá recibir un aviso, asignarlo a un técnico, registrar el trabajo y entregar un parte al cliente. Después incorporará presupuestos con versiones y captura de notas y fotos sin conexión.
+PartePro reúne el trabajo que empieza con una llamada del cliente y termina con el parte de una visita.
 
-**Estado: documentación inicial. Todavía no existe una aplicación ejecutable ni una demo.**
-Este paquete contiene directrices y tareas; las tecnologías, pruebas y automatizaciones indicadas son el objetivo, salvo que se señale expresamente lo contrario.
-
-## Recorrido previsto
-
-1. El responsable crea un cliente y un aviso.
-2. Asigna un técnico y una visita.
-3. El técnico registra el trabajo desde el móvil.
-4. El responsable cierra el aviso y consulta su historial.
-5. En fases posteriores: presupuesto, aceptación del cliente, PDF y sincronización.
-
-El primer ámbito de trabajo será un pequeño negocio con técnicos a domicilio. No se presupone que Cerrajería NOA vaya a utilizarlo. La validación con usuarios está pendiente.
-
-## Stack elegido para el plan
-
-| Parte | Elección |
+| Paso | Qué hará el equipo |
 | --- | --- |
-| Frontend | Vue 3, TypeScript estricto, Vite, Vue Router, Pinia |
-| Backend | Java, Spring Boot, Spring Security, Spring Data JPA, Maven Wrapper |
-| Datos | PostgreSQL, Flyway |
-| Sesión | Cookie HttpOnly y protección CSRF |
-| Calidad | ESLint, Prettier, comprobación de tipos, análisis Java |
-| Pruebas | Vitest, Vue Test Utils, JUnit, pruebas de integración y Playwright |
-| Entorno y entrega | Docker Compose, GitHub Actions, SonarQube Cloud |
-| Offline, en fase posterior | Service worker, IndexedDB y cola de operaciones |
+| Aviso | Registrar al cliente y anotar qué necesita. |
+| Visita | Asignar un técnico y acordar cuándo irá. |
+| Intervención | Registrar desde el móvil el trabajo realizado. |
+| Cierre | Consultar el historial y entregar el parte al cliente. |
 
-Las versiones exactas de Java, Node, Spring Boot y dependencias se verificarán y fijarán en la fase 1. No hay instaladores, imágenes ni pipelines implementados en este paquete.
+## Estado y rumbo
 
-## Documentación
+La base del frontend ya tiene una cabecera, el router y una pantalla inicial provisional. El flujo de avisos sigue pendiente de implementar y de validar con técnicos. La PR de F1.2 documenta la retirada de la demo de Vue y la comprobación de lint, tipos y build. [PR #4](../../pull/4)
 
-- [Empezar](00-EMPEZAR.md)
-- [Pautas para agentes](AGENTS.md)
-- [Estado actual](docs/STATUS.md)
-- [Producto y alcance](docs/producto.md)
-- [Arquitectura](docs/arquitectura.md)
-- [Modelo y reglas](docs/dominio.md)
-- [Fases](docs/roadmap.md)
-- [Flujo de Git](docs/git-workflow.md)
-- [Calidad y entrega](docs/calidad-devops.md)
-- [Seguridad](docs/seguridad.md)
-- [Sincronización](docs/offline.md)
-- [Diseño](docs/diseno.md)
-- [Validación del producto](docs/validacion.md)
-- [Decisiones](docs/decisiones/README.md)
-- [Continuar con una IA](docs/CONTINUAR-CON-IA.md)
-- [Fuentes técnicas](docs/fuentes.md)
-- [Cambios](CHANGELOG.md)
+F1.3 prepara la API y su endpoint de salud con **Java 25**, **Spring Boot 4.1.2** y Maven Wrapper. PostgreSQL, CI, Docker, PDF, presupuestos y uso sin conexión forman parte de fases posteriores. [Estado actual](docs/STATUS.md) · [Roadmap](docs/roadmap.md)
 
-## Autor
+## Probar la base
 
-Manuel Casinos Pérez · [GitHub](https://github.com/Manuelklk03) · [Portfolio](https://manuelcasinos.es/)
+Desde la raíz, en PowerShell:
 
-Licencia: pendiente de elección antes de distribuir la aplicación como software reutilizable.
+```powershell
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+[Producto](docs/producto.md) · [Arquitectura](docs/arquitectura.md) · [Decisiones](docs/decisiones/README.md)
