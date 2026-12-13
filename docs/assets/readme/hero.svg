@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-labelledby="title desc">
+<title id="title">PartePro</title><desc id="desc">Avisos, visitas, intervenciones y partes para técnicos a domicilio</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#171321"/><stop offset="1" stop-color="#241a12"/></linearGradient></defs>
+<rect width="1200" height="320" rx="24" fill="url(#bg)"/>
+<g opacity=".13" stroke="#c6b3ff"><path d="M0 80h1200M0 160h1200M0 240h1200M240 0v320M480 0v320M720 0v320M960 0v320"/></g>
+<text x="64" y="112" font-family="system-ui,sans-serif" font-size="72" font-weight="800" fill="#fbf8ff">PartePro</text>
+<text x="68" y="160" font-family="system-ui,sans-serif" font-size="27" fill="#ddd3f5">Aviso → visita → intervención → parte</text>
+<path d="M92 248c150-92 250 34 400-58s250 34 400-58" fill="none" stroke="#c6b3ff" stroke-width="5" stroke-dasharray="12 12" stroke-linecap="round"/>
+<g font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#171321"><circle cx="92" cy="248" r="24" fill="#c6b3ff"/><text x="86" y="255">1</text><circle cx="492" cy="190" r="24" fill="#f2c078"/><text x="486" y="197">2</text><circle cx="892" cy="132" r="24" fill="#9fe8c1"/><text x="886" y="139">3</text></g>
+<rect x="958" y="58" width="150" height="190" rx="16" fill="#f7f2e9"/><path d="M986 104h94M986 140h94M986 176h64" stroke="#6b5b95" stroke-width="8" stroke-linecap="round"/><path d="m986 218 22 22 42-48" fill="none" stroke="#2f9e6e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
