@@ -1,6 +1,6 @@
 # Estado actual de PartePro
 
-Actualizado: **2026-11-11**.
+Actualizado: **2026-12-17**.
 
 ## Decisión del usuario
 
@@ -16,22 +16,24 @@ Se comienza con PartePro. Los otros dos quedan como proyectos posteriores y sepa
 | Repositorio PartePro en GitHub | Creado; main sincronizada con origin (bc60728) |
 | Entorno de desarrollo (F1.1) | Comprobado; versiones en docs/herramientas.md |
 | Frontend | F1.2 terminada: marco de la app (router, cabecera, vista de inicio provisional y estilos base) sobre create-vue. `oxlint`, `eslint`, `vue-tsc`, `vite build` y `prettier --check` correctos. Sin pruebas todavía (F1.6) |
-| Backend | No inicializado |
-| Base de datos y migraciones | No implementadas |
-| Pruebas de aplicación | No existen |
-| Docker, CI, SonarQube y CD | Planificados |
+| Backend | F1.3 terminada: Spring Boot 4.1.3 con Maven Wrapper (Java 25, Web y Validation) y `GET /api/health`. `mvnw verify` correcto con 1 prueba; comprobado con el `.jar` real (HTTP 200 y `{"status":"UP"}`). Sin base de datos todavía |
+| Base de datos y migraciones | F1.4 terminada: PostgreSQL 18.7 en `compose.yaml`, Flyway con la migración V1 (tabla `usuario`) y entidad `Usuario` con `UsuarioRepository` |
+| Pruebas de aplicación | Backend: 6 pruebas correctas (salud, migración V1 y repositorio de usuarios, estas con PostgreSQL real en Testcontainers). Frontend: ninguna todavía |
+| Docker, CI, SonarQube y CD | Compose solo con PostgreSQL; CI, SonarQube y CD planificados (F1.5 y F1.6) |
 | Demo y hosting | No configurados |
 | Plugins de desarrollo | Seleccionados por fase (docs/herramientas.md); `.claude/settings.json` desactiva el resto |
 
 ## Tarea activa
 
-**F1.3: backend con Spring Boot, Maven Wrapper, validación y endpoint de salud.**
+**F1.5: Compose completo y `.env.example` reproducibles** (después F1.6 y F1.7).
 Modo de trabajo acordado: guiado. Manuel escribe el código y la IA le guía paso a paso; la IA hace configuraciones, dependencias, documentación y Git.
 
 ## Próximo resultado esperado
 
-Rama nueva `feat/f1-backend-base` desde main. Claude activa en `.claude/settings.json` los plugins backend-development y jvm-languages y genera `backend/` con Spring Initializr (Java 25, Spring Boot 4.1.2, Maven Wrapper, Web y Validation). Decisión pendiente: paquete Java; propuesta `es.manuelcasinos.partepro`.
-Manuel escribe `HealthResponse` (record), `HealthController` (`GET /api/health`, sin datos sensibles) y su prueba con MockMvc. Antes de darle el código, Claude contrasta las anotaciones de prueba de Spring Boot 4 con la documentación actual.
+F1.5, a cargo de Claude (es configuración): ampliar `compose.yaml` con la API y el frontend (Dockerfiles), y dejar `.env.example` con todas las variables. Después F1.6 (pipeline de GitHub Actions con lint, tipos, pruebas y build, análisis Sonar, Mockito como agente, primera prueba útil del frontend) y F1.7 (documentar dependencias y configuración). Al llegar a F1.6 hay que activar los plugins cicd-automation, unit-testing, tdd-workflows y dependency-management (ver docs/herramientas.md).
+Siguiente código de Manuel (F2, bootstrap del responsable y usuarios técnicos): se define cuando termine F1; parte de la entidad `Usuario` ya existente.
+
+Para trabajar en otro equipo: copiar `.env.example` a `.env` y cambiar las dos claves (la misma en `POSTGRES_PASSWORD` y `DB_PASSWORD`); `docker compose up -d --wait` en la raíz; `.mvnw.cmd spring-boot:run` en `backend/`. Si se cambia la clave después de crear el volumen, hay que borrarlo con `docker compose down -v`, lo que elimina los datos locales.
 
 ## Registro de sesión
 
@@ -63,6 +65,24 @@ Comprobaciones y resultados: `oxlint`, `eslint`, `vue-tsc --build`, `vite build`
 Limitaciones o bloqueos: ninguno. No se ha comprobado visualmente en el navegador con `npm run dev` en esta sesión.
 Cambios sin commit: ninguno.
 Siguiente tarea: F1.3 (ver "Próximo resultado esperado").
+
+Fecha: 2026-11-24
+Rama y commit: feat/f1-backend-base (sin PR todavía), partiendo de d2914d3.
+Objetivo: F1.3, backend con Spring Boot y endpoint de salud.
+Cambios verificados: proyecto generado con Spring Initializr (Java 25, Spring Boot 4.1.3, Maven Wrapper 3.3.4 con Maven 3.10.1, Web y Validation); HealthResponse, HealthController y HealthControllerTest escritos por Manuel.
+Comprobaciones y resultados: `mvnw verify` con exit 0 y 1 prueba correcta; el `.jar` arrancado responde HTTP 200 con `{"status":"UP"}` en `/api/health` y HTTP 404 en una ruta inexistente. En Spring Boot 4, `@WebMvcTest` está en `org.springframework.boot.webmvc.test.autoconfigure`. Primer intento: el test estaba en src/main en lugar de src/test y la clase vacía; corregido.
+Limitaciones o bloqueos: Initializr ya no ofrecía Spring Boot 4.1.2, se usó 4.1.3 (ADR-009 ajustado). Mockito avisa de que se autoadjunta como agente en el JDK; inofensivo hoy, se trata en F1.6.
+Cambios sin commit: ninguno tras el commit de documentación.
+Siguiente tarea: F1.4 (ver "Próximo resultado esperado").
+
+Fecha: 2026-12-17
+Rama y commit: feat/f1-backend-base (PR que cierra F1.3 y F1.4), partiendo de d2914d3.
+Objetivo: F1.4, PostgreSQL, Flyway y entidad de usuarios.
+Cambios verificados: `compose.yaml` con PostgreSQL 18.7, `.env.example`, dependencias de JPA, Flyway, el driver y Testcontainers, `application.properties` por variables de entorno; `V1__crear_tabla_usuario.sql` y `MigracionesTest` de Manuel; `Rol`, `Usuario` (de Manuel) y `UsuarioRepository` con `UsuarioRepositoryTest` (Claude, a petición de Manuel).
+Comprobaciones y resultados: `mvnw verify` con exit 0 y 6 pruebas correctas contra PostgreSQL 18.7 real en Testcontainers; `git diff --check` limpio.
+Limitaciones o bloqueos: Docker Desktop debe estar abierto para las pruebas. Mockito avisa del autoadjunte en el JDK; se trata en F1.6. La búsqueda por email usa `upper(...)` y el índice es sobre `lower(email)`: sin problema con pocos usuarios.
+Cambios sin commit: ninguno tras el commit de documentación.
+Siguiente tarea: F1.5 (ver "Tarea activa").
 
 ## Plantilla para siguientes sesiones
 

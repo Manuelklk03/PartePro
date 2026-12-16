@@ -15,8 +15,8 @@ La entrevista puede avanzar en paralelo al entorno técnico.
 
 - [x] F1.1: comprobar herramientas y fijar versiones compatibles (docs/herramientas.md).
 - [x] F1.2: inicializar Vue, TypeScript, Router, Pinia, ESLint y Prettier (frontend/ con marco de la app; build correcto).
-- [ ] F1.3: inicializar Spring Boot, Maven Wrapper, validación y endpoint de salud.
-- [ ] F1.4: PostgreSQL, Flyway y configuración por entorno.
+- [x] F1.3: inicializar Spring Boot, Maven Wrapper, validación y endpoint de salud (`GET /api/health` con prueba; `mvnw verify` correcto).
+- [x] F1.4: PostgreSQL, Flyway y configuración por entorno (migración V1 de `usuario`, entidad `Usuario` y pruebas con PostgreSQL real en Testcontainers; `mvnw verify` con 6 pruebas correctas).
 - [ ] F1.5: Compose y .env.example reproducibles.
 - [ ] F1.6: tests iniciales útiles, pipeline de lint/tipos/build/pruebas y análisis Sonar.
 - [ ] F1.7: dependencias y configuración de desarrollo documentadas.
