@@ -1,6 +1,6 @@
 # Estado actual de PartePro
 
-Actualizado: **2026-11-11**.
+Actualizado: **2026-12-17**.
 
 ## Decisión del usuario
 
@@ -17,22 +17,21 @@ Se comienza con PartePro. Los otros dos quedan como proyectos posteriores y sepa
 | Entorno de desarrollo (F1.1) | Comprobado; versiones en docs/herramientas.md |
 | Frontend | F1.2 terminada: marco de la app (router, cabecera, vista de inicio provisional y estilos base) sobre create-vue. `oxlint`, `eslint`, `vue-tsc`, `vite build` y `prettier --check` correctos. Sin pruebas todavía (F1.6) |
 | Backend | F1.3 terminada: Spring Boot 4.1.3 con Maven Wrapper (Java 25, Web y Validation) y `GET /api/health`. `mvnw verify` correcto con 1 prueba; comprobado con el `.jar` real (HTTP 200 y `{"status":"UP"}`). Sin base de datos todavía |
-| Base de datos y migraciones | No implementadas |
-| Pruebas de aplicación | No existen |
-| Docker, CI, SonarQube y CD | Planificados |
+| Base de datos y migraciones | F1.4 terminada: PostgreSQL 18.7 en `compose.yaml`, Flyway con la migración V1 (tabla `usuario`) y entidad `Usuario` con `UsuarioRepository` |
+| Pruebas de aplicación | Backend: 6 pruebas correctas (salud, migración V1 y repositorio de usuarios, estas con PostgreSQL real en Testcontainers). Frontend: ninguna todavía |
+| Docker, CI, SonarQube y CD | Compose solo con PostgreSQL; CI, SonarQube y CD planificados (F1.5 y F1.6) |
 | Demo y hosting | No configurados |
 | Plugins de desarrollo | Seleccionados por fase (docs/herramientas.md); `.claude/settings.json` desactiva el resto |
 
 ## Tarea activa
 
-**F1.4: PostgreSQL, Flyway y configuración por entorno.**
+**F1.5: Compose completo y `.env.example` reproducibles** (después F1.6 y F1.7).
 Modo de trabajo acordado: guiado. Manuel escribe el código y la IA le guía paso a paso; la IA hace configuraciones, dependencias, documentación y Git.
 
 ## Próximo resultado esperado
 
-F1.4 en la rama `feat/f1-backend-base`, con una sola PR para F1.3 y F1.4.
-Hecho por Claude: plugins database-design y database-migrations activados; `compose.yaml` con PostgreSQL 18.7; `.env.example`; dependencias de JPA, Flyway, el driver y Testcontainers; `application.properties` por variables de entorno (carga `../.env` si existe). Verificado: `mvnw verify` correcto y la API arranca contra PostgreSQL con `/api/health` en HTTP 200; Flyway no encuentra migraciones, como se espera.
-Falta, de Manuel: `V1__crear_tabla_usuario.sql` a partir de docs/dominio.md y `MigracionesTest`, una prueba de integración con PostgreSQL real que compruebe que Flyway aplica la migración.
+F1.5, a cargo de Claude (es configuración): ampliar `compose.yaml` con la API y el frontend (Dockerfiles), y dejar `.env.example` con todas las variables. Después F1.6 (pipeline de GitHub Actions con lint, tipos, pruebas y build, análisis Sonar, Mockito como agente, primera prueba útil del frontend) y F1.7 (documentar dependencias y configuración). Al llegar a F1.6 hay que activar los plugins cicd-automation, unit-testing, tdd-workflows y dependency-management (ver docs/herramientas.md).
+Siguiente código de Manuel (F2, bootstrap del responsable y usuarios técnicos): se define cuando termine F1; parte de la entidad `Usuario` ya existente.
 
 Para trabajar en otro equipo: copiar `.env.example` a `.env` y cambiar las dos claves (la misma en `POSTGRES_PASSWORD` y `DB_PASSWORD`); `docker compose up -d --wait` en la raíz; `.mvnw.cmd spring-boot:run` en `backend/`. Si se cambia la clave después de crear el volumen, hay que borrarlo con `docker compose down -v`, lo que elimina los datos locales.
 
@@ -75,6 +74,15 @@ Comprobaciones y resultados: `mvnw verify` con exit 0 y 1 prueba correcta; el `.
 Limitaciones o bloqueos: Initializr ya no ofrecía Spring Boot 4.1.2, se usó 4.1.3 (ADR-009 ajustado). Mockito avisa de que se autoadjunta como agente en el JDK; inofensivo hoy, se trata en F1.6.
 Cambios sin commit: ninguno tras el commit de documentación.
 Siguiente tarea: F1.4 (ver "Próximo resultado esperado").
+
+Fecha: 2026-12-17
+Rama y commit: feat/f1-backend-base (PR que cierra F1.3 y F1.4), partiendo de d2914d3.
+Objetivo: F1.4, PostgreSQL, Flyway y entidad de usuarios.
+Cambios verificados: `compose.yaml` con PostgreSQL 18.7, `.env.example`, dependencias de JPA, Flyway, el driver y Testcontainers, `application.properties` por variables de entorno; `V1__crear_tabla_usuario.sql` y `MigracionesTest` de Manuel; `Rol`, `Usuario` (de Manuel) y `UsuarioRepository` con `UsuarioRepositoryTest` (Claude, a petición de Manuel).
+Comprobaciones y resultados: `mvnw verify` con exit 0 y 6 pruebas correctas contra PostgreSQL 18.7 real en Testcontainers; `git diff --check` limpio.
+Limitaciones o bloqueos: Docker Desktop debe estar abierto para las pruebas. Mockito avisa del autoadjunte en el JDK; se trata en F1.6. La búsqueda por email usa `upper(...)` y el índice es sobre `lower(email)`: sin problema con pocos usuarios.
+Cambios sin commit: ninguno tras el commit de documentación.
+Siguiente tarea: F1.5 (ver "Tarea activa").
 
 ## Plantilla para siguientes sesiones
 

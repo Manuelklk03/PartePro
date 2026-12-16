@@ -29,4 +29,10 @@
 - F1.3 terminada: proyecto backend con Spring Boot 4.1.3, Java 25 y Maven Wrapper, y endpoint `GET /api/health` con su prueba de la capa web.
 - Spring Boot 4.1.3 en lugar de 4.1.2, que Spring Initializr ya no ofrece (ADR-009 ajustado).
 
-Solo hay el frontend base y un endpoint de salud; no hay funcionalidad de producto ni base de datos.
+### 2026-12-17
+
+- F1.4 terminada: PostgreSQL 18.7 con Docker Compose, Flyway y configuración del backend por variables de entorno (`.env.example`).
+- Migración V1 con la tabla `usuario` (UUID, rol validado, versión optimista, fechas en UTC, email único sin distinguir mayúsculas).
+- Entidad `Usuario`, `Rol` y `UsuarioRepository`, con pruebas de integración contra PostgreSQL real en Testcontainers.
+
+Hay el frontend base, un endpoint de salud y la tabla de usuarios; todavía no hay funcionalidad de producto visible.
