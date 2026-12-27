@@ -41,4 +41,8 @@
 - nginx sirve la web, devuelve `index.html` en las rutas del router y reenvía `/api/` a la API: un solo origen, sin CORS.
 - `compose.yaml` levanta `db`, `api` y `web` (solo `web` y `db` publican puerto, ambos en 127.0.0.1).
 
+### 2026-12-27
+
+- F1.6 (parcial): Vitest y primera prueba del frontend (`HomeView`), workflow de CI para frontend y backend, y Mockito configurado como agente. Sonar pendiente.
+
 Hay el frontend base, un endpoint de salud y la tabla de usuarios; todavía no hay funcionalidad de producto visible.

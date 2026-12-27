@@ -1,6 +1,6 @@
 # Estado actual de PartePro
 
-Actualizado: **2026-12-20**.
+Actualizado: **2026-12-27**.
 
 ## Decisión del usuario
 
@@ -19,7 +19,7 @@ Se comienza con PartePro. Los otros dos quedan como proyectos posteriores y sepa
 | Backend | F1.3 terminada: Spring Boot 4.1.3 con Maven Wrapper (Java 25, Web y Validation) y `GET /api/health`. `mvnw verify` correcto con 1 prueba; comprobado con el `.jar` real (HTTP 200 y `{"status":"UP"}`). Sin base de datos todavía |
 | Base de datos y migraciones | F1.4 terminada: PostgreSQL 18.7 en `compose.yaml`, Flyway con la migración V1 (tabla `usuario`) y entidad `Usuario` con `UsuarioRepository` |
 | Pruebas de aplicación | Backend: 6 pruebas correctas (salud, migración V1 y repositorio de usuarios, estas con PostgreSQL real en Testcontainers). Frontend: ninguna todavía |
-| Docker, CI, SonarQube y CD | F1.5 terminada: Compose con `db`, `api` y `web` (imágenes multi-etapa; nginx con proxy `/api`). CI, SonarQube y CD planificados (F1.6) |
+| Docker, CI, SonarQube y CD | F1.5 terminada: Compose con `db`, `api` y `web` (imágenes multi-etapa; nginx con proxy `/api`). CI escrito (`ci.yml`), sin ejecutar aún en GitHub; SonarQube y CD pendientes |
 | Demo y hosting | No configurados |
 | Plugins de desarrollo | Seleccionados por fase (docs/herramientas.md); `.claude/settings.json` desactiva el resto |
 
@@ -93,6 +93,14 @@ Comprobaciones y resultados: las dos imágenes compilan; con `docker compose up 
 Limitaciones o bloqueos: el puerto 5432 del host estaba ocupado por un contenedor de otro proyecto (`roomeet-postgres`), así que la prueba usó un override temporal sin publicar el puerto de `db`; `compose.yaml` publica 5432 fijo. `api` no tiene healthcheck: `--wait` no espera a que Spring arranque y las primeras peticiones pueden dar 502 unos segundos. En Windows, `docker compose build` necesita `BUILDX_BAKE_ENTITLEMENTS_FS=0` (ver arriba).
 Cambios sin commit: los de esta tarea, antes del commit.
 Siguiente tarea: F1.6 (ver "Tarea activa").
+
+Fecha: 2026-12-27
+Rama y commit: feat/f1-pruebas-ci, partiendo de aed3a7f (feat/compose-completo).
+Objetivo: F1.6, pruebas iniciales, pipeline y Sonar.
+Cambios verificados: Vitest, Vue Test Utils y jsdom; `HomeView.spec.ts` (escrita por Claude a petición de Manuel); `.github/workflows/ci.yml`; Mockito como agente en `pom.xml`; `npm audit fix` sin cambios incompatibles.
+Comprobaciones y resultados: la prueba pasa y falla al cambiar el título a propósito; oxlint, eslint, prettier, type-check y build correctos; `mvnw -B verify` con 6 pruebas correctas.
+Limitaciones o bloqueos: el CI no se ha ejecutado en GitHub (sin push). Sonar requiere que Manuel cree el proyecto en SonarQube Cloud y el secreto `SONAR_TOKEN`. Quedan 5 vulnerabilidades moderadas de npm que solo se corrigen con `--force`.
+Siguiente tarea: push y PR para ver el CI, Sonar y F1.7.
 
 ## Plantilla para siguientes sesiones
 
