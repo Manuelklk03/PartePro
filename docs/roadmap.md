@@ -18,7 +18,7 @@ La entrevista puede avanzar en paralelo al entorno técnico.
 - [x] F1.3: inicializar Spring Boot, Maven Wrapper, validación y endpoint de salud (`GET /api/health` con prueba; `mvnw verify` correcto).
 - [x] F1.4: PostgreSQL, Flyway y configuración por entorno (migración V1 de `usuario`, entidad `Usuario` y pruebas con PostgreSQL real en Testcontainers; `mvnw verify` con 6 pruebas correctas).
 - [x] F1.5: Compose y .env.example reproducibles (Dockerfiles de API y web, nginx con proxy `/api`; `docker compose` levanta base de datos, API y web y `GET /api/health` responde por nginx).
-- [ ] F1.6: tests iniciales útiles, pipeline de lint/tipos/build/pruebas y análisis Sonar.
+- [ ] F1.6: tests iniciales útiles, pipeline de lint/tipos/build/pruebas y análisis Sonar. Hecho: prueba de `HomeView` con Vitest, CI en `.github/workflows/ci.yml` y Mockito como agente. Falta: comprobar el CI en GitHub y Sonar.
 - [ ] F1.7: dependencias y configuración de desarrollo documentadas.
 
 Salida: arranque desde un clon limpio y comprobaciones reproducibles.
