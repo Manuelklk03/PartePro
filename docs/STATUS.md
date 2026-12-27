@@ -1,6 +1,6 @@
 # Estado actual de PartePro
 
-Actualizado: **2026-12-17**.
+Actualizado: **2026-12-20**.
 
 ## Decisión del usuario
 
@@ -19,21 +19,22 @@ Se comienza con PartePro. Los otros dos quedan como proyectos posteriores y sepa
 | Backend | F1.3 terminada: Spring Boot 4.1.3 con Maven Wrapper (Java 25, Web y Validation) y `GET /api/health`. `mvnw verify` correcto con 1 prueba; comprobado con el `.jar` real (HTTP 200 y `{"status":"UP"}`). Sin base de datos todavía |
 | Base de datos y migraciones | F1.4 terminada: PostgreSQL 18.7 en `compose.yaml`, Flyway con la migración V1 (tabla `usuario`) y entidad `Usuario` con `UsuarioRepository` |
 | Pruebas de aplicación | Backend: 6 pruebas correctas (salud, migración V1 y repositorio de usuarios, estas con PostgreSQL real en Testcontainers). Frontend: ninguna todavía |
-| Docker, CI, SonarQube y CD | Compose solo con PostgreSQL; CI, SonarQube y CD planificados (F1.5 y F1.6) |
+| Docker, CI, SonarQube y CD | F1.5 terminada: Compose con `db`, `api` y `web` (imágenes multi-etapa; nginx con proxy `/api`). CI, SonarQube y CD planificados (F1.6) |
 | Demo y hosting | No configurados |
 | Plugins de desarrollo | Seleccionados por fase (docs/herramientas.md); `.claude/settings.json` desactiva el resto |
 
 ## Tarea activa
 
-**F1.5: Compose completo y `.env.example` reproducibles** (después F1.6 y F1.7).
-Modo de trabajo acordado: guiado. Manuel escribe el código y la IA le guía paso a paso; la IA hace configuraciones, dependencias, documentación y Git.
+**F1.6: pruebas iniciales útiles, pipeline y análisis Sonar** (después F1.7).
+Modo de trabajo acordado: guiado. Manuel escribe el código (Java y Vue, no configuración) y la IA le guía; la IA hace configuraciones, Dockerfiles, CI, dependencias, documentación, comandos y Git. Las guías para Manuel explican archivos de código, sin comandos de terminal.
 
 ## Próximo resultado esperado
 
-F1.5, a cargo de Claude (es configuración): ampliar `compose.yaml` con la API y el frontend (Dockerfiles), y dejar `.env.example` con todas las variables. Después F1.6 (pipeline de GitHub Actions con lint, tipos, pruebas y build, análisis Sonar, Mockito como agente, primera prueba útil del frontend) y F1.7 (documentar dependencias y configuración). Al llegar a F1.6 hay que activar los plugins cicd-automation, unit-testing, tdd-workflows y dependency-management (ver docs/herramientas.md).
-Siguiente código de Manuel (F2, bootstrap del responsable y usuarios técnicos): se define cuando termine F1; parte de la entidad `Usuario` ya existente.
+F1.6: pipeline de GitHub Actions con lint, tipos, pruebas y build, análisis Sonar, Mockito como agente y primera prueba útil del frontend (Vitest). Después F1.7 (documentar dependencias y configuración). Al llegar a F1.6 hay que activar los plugins cicd-automation, unit-testing, tdd-workflows y dependency-management (ver docs/herramientas.md).
+Siguiente código de Manuel: la primera prueba del frontend (F1.6) y después F2 (bootstrap del responsable y usuarios técnicos), que parte de la entidad `Usuario` ya existente.
 
-Para trabajar en otro equipo: copiar `.env.example` a `.env` y cambiar las dos claves (la misma en `POSTGRES_PASSWORD` y `DB_PASSWORD`); `docker compose up -d --wait` en la raíz; `.mvnw.cmd spring-boot:run` en `backend/`. Si se cambia la clave después de crear el volumen, hay que borrarlo con `docker compose down -v`, lo que elimina los datos locales.
+Para trabajar en otro equipo: copiar `.env.example` a `.env` y cambiar las dos claves (la misma en `POSTGRES_PASSWORD` y `DB_PASSWORD`); `docker compose up -d --build --wait` en la raíz (web en `http://localhost:8080`). Para ejecutar solo la base de datos y Spring desde el IDE: `docker compose up -d --wait db` y `.mvnw.cmd spring-boot:run` en `backend/`. Si se cambia la clave después de crear el volumen, hay que borrarlo con `docker compose down -v`, lo que elimina los datos locales.
+En Windows, `docker compose build` puede fallar con `additional privileges requested: pass "--allow=fs.read=backend\\Dockerfile"`; se evita con la variable de entorno `BUILDX_BAKE_ENTITLEMENTS_FS=0`.
 
 ## Registro de sesión
 
@@ -83,6 +84,15 @@ Comprobaciones y resultados: `mvnw verify` con exit 0 y 6 pruebas correctas cont
 Limitaciones o bloqueos: Docker Desktop debe estar abierto para las pruebas. Mockito avisa del autoadjunte en el JDK; se trata en F1.6. La búsqueda por email usa `upper(...)` y el índice es sobre `lower(email)`: sin problema con pocos usuarios.
 Cambios sin commit: ninguno tras el commit de documentación.
 Siguiente tarea: F1.5 (ver "Tarea activa").
+
+Fecha: 2026-12-20
+Rama y commit: feat/compose-completo, partiendo de 4287233 (main tras el merge #5).
+Objetivo: F1.5, Compose completo reproducible.
+Cambios verificados: `backend/Dockerfile` y `.dockerignore`, `frontend/Dockerfile`, `nginx.conf` y `.dockerignore`; `compose.yaml` con los servicios `api` y `web`. `.env.example` no cambia: ya contenía todas las variables que usa Compose.
+Comprobaciones y resultados: las dos imágenes compilan; con `docker compose up -d --wait` y una clave de prueba, Flyway aplica la V1, `GET http://localhost:8080/api/health` devuelve HTTP 200 y `{"status":"UP"}` a través de nginx, y `/partes` devuelve 200 (fallback del router). Stack y volumen de prueba eliminados después.
+Limitaciones o bloqueos: el puerto 5432 del host estaba ocupado por un contenedor de otro proyecto (`roomeet-postgres`), así que la prueba usó un override temporal sin publicar el puerto de `db`; `compose.yaml` publica 5432 fijo. `api` no tiene healthcheck: `--wait` no espera a que Spring arranque y las primeras peticiones pueden dar 502 unos segundos. En Windows, `docker compose build` necesita `BUILDX_BAKE_ENTITLEMENTS_FS=0` (ver arriba).
+Cambios sin commit: los de esta tarea, antes del commit.
+Siguiente tarea: F1.6 (ver "Tarea activa").
 
 ## Plantilla para siguientes sesiones
 

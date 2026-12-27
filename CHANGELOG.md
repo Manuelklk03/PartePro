@@ -35,4 +35,10 @@
 - Migración V1 con la tabla `usuario` (UUID, rol validado, versión optimista, fechas en UTC, email único sin distinguir mayúsculas).
 - Entidad `Usuario`, `Rol` y `UsuarioRepository`, con pruebas de integración contra PostgreSQL real en Testcontainers.
 
+### 2026-12-20
+
+- F1.5 terminada: Dockerfiles multi-etapa del backend (JDK para compilar, JRE y usuario sin privilegios para ejecutar) y del frontend (Node para compilar, nginx para servir).
+- nginx sirve la web, devuelve `index.html` en las rutas del router y reenvía `/api/` a la API: un solo origen, sin CORS.
+- `compose.yaml` levanta `db`, `api` y `web` (solo `web` y `db` publican puerto, ambos en 127.0.0.1).
+
 Hay el frontend base, un endpoint de salud y la tabla de usuarios; todavía no hay funcionalidad de producto visible.
